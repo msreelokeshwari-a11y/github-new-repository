@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Society Governance Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123b65;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #1d527f;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+h2 {
+    color: #123b65;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #e0f2fe;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.card h1 {
+    color: #075985;
+    margin-top: 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, textarea {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    width: 100%;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+button {
+    background: #123b65;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563a5;
+}
+
+.record {
+    background: #f8fafc;
+    padding: 15px;
+    margin: 12px 0;
+    border-left: 4px solid #2563a5;
+    border-radius: 5px;
+}
+
+.record p {
+    margin-top: 8px;
+}
+
+footer {
+    background: #123b65;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:600px) {
+    nav {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Society Governance Platform</h1>
+    <p>One Platform. Smarter Community.</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#residents">Residents</a>
+    <a href="#complaints">Complaints</a>
+    <a href="#notices">Notices</a>
+    <a href="#maintenance">Maintenance</a>
+</nav>
+
+<div class="container">
+
+<section id="dashboard">
+    <h2>Society Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Residents</h3>
+            <h1 id="residentCount">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <h1 id="complaintCount">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Pending Complaints</h3>
+            <h1 id="pendingCount">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Notices</h3>
+            <h1 id="noticeCount">0</h1>
+        </div>
+    </div>
+</section>
+
+<section id="residents">
+    <h2>Resident Registration</h2>
+
+    <form id="residentForm">
+        <input id="residentName" placeholder="Resident Name" required>
+        <input id="flatNumber" placeholder="Flat Number" required>
+        <input id="phone" placeholder="Phone Number" required>
+        <button type="submit">Add Resident</button>
+    </form>
+
+    <h3 style="margin-top:20px">Resident Details</h3>
+    <div id="residentList"></div>
+</section>
+
+<section id="complaints">
+    <h2>Complaint Management</h2>
+
+    <form id="complaintForm">
+        <input id="complaintName" placeholder="Resident Name" required>
+        <input id="complaintTitle" placeholder="Complaint Title" required>
+        <textarea id="complaintDescription"
+        placeholder="Describe Your Complaint" required></textarea>
+        <button type="submit">Submit Complaint</button>
+    </form>
+
+    <h3 style="margin-top:20px">Complaint Records</h3>
+    <div id="complaintList"></div>
+</section>
+
+<section id="notices">
+    <h2>Society Notice Board</h2>
+
+    <form id="noticeForm">
+        <input id="noticeTitle" placeholder="Notice Title" required>
+        <textarea id="noticeMessage"
+        placeholder="Notice Details" required></textarea>
+        <button type="submit">Publish Notice</button>
+    </form>
+
+    <div id="noticeList"></div>
+</section>
+
+<section id="maintenance">
+    <h2>Maintenance Management</h2>
+
+    <form id="maintenanceForm">
+        <input id="maintenanceFlat" placeholder="Flat Number" required>
+        <input id="maintenanceAmount" type="number"
+        placeholder="Maintenance Amount" required>
+        <button type="submit">Add Maintenance Record</button>
+    </form>
+
+    <div id="maintenanceList"></div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 Smart Society Governance Platform</p>
+    <p>Designed for Smart Residential Communities</p>
+</footer>
+
+<script>
+let residents = [];
+let complaints = [];
+let notices = [];
+let maintenance = [];
+
+function updateDashboard() {
+    document.getElementById("residentCount").innerText =
+        residents.length;
+
+    document.getElementById("complaintCount").innerText =
+        complaints.length;
+
+    document.getElementById("pendingCount").innerText =
+        complaints.filter(c => c.status === "Pending").length;
+
+    document.getElementById("noticeCount").innerText =
+        notices.length;
+}
+
+// Resident Registration
+document.getElementById("residentForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    residents.push({
+        name: document.getElementById("residentName").value,
+        flat: document.getElementById("flatNumber").value,
+        phone: document.getElementById("phone").value
+    });
+
+    displayResidents();
+    this.reset();
+});
+
+function displayResidents() {
+    document.getElementById("residentList").innerHTML =
+        residents.map(r => `
+        <div class="record">
+            <h3>${escapeHTML(r.name)}</h3>
+            <p>Flat: ${escapeHTML(r.flat)}</p>
+            <p>Phone: ${escapeHTML(r.phone)}</p>
+        </div>`).join("");
+
+    updateDashboard();
+}
+
+// Complaint Management
+document.getElementById("complaintForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    complaints.push({
+        name: document.getElementById("complaintName").value,
+        title: document.getElementById("complaintTitle").value,
+        description: document.getElementById("complaintDescription").value,
+        status: "Pending"
+    });
+
+    displayComplaints();
+    this.reset();
+});
+
+function displayComplaints() {
+    document.getElementById("complaintList").innerHTML =
+        complaints.map((c, index) => `
+        <div class="record">
+            <h3>${escapeHTML(c.title)}</h3>
+            <p>Resident: ${escapeHTML(c.name)}</p>
+            <p>${escapeHTML(c.description)}</p>
+            <p>Status: ${c.status}</p>
+            <button onclick="resolveComplaint(${index})">
+                Mark Resolved
+            </button>
+        </div>`).join("");
+
+    updateDashboard();
+}
+
+function resolveComplaint(index) {
+    complaints[index].status = "Resolved";
+    displayComplaints();
+}
+
+// Notice Board
+document.getElementById("noticeForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    notices.push({
+        title: document.getElementById("noticeTitle").value,
+        message: document.getElementById("noticeMessage").value
+    });
+
+    displayNotices();
+    this.reset();
+});
+
+function displayNotices() {
+    document.getElementById("noticeList").innerHTML =
+        notices.map(n => `
+        <div class="record">
+            <h3>${escapeHTML(n.title)}</h3>
+            
+            <p>${escapeHTML(n.message)}</p>
+        </div>`).join("");
+
+    updateDashboard();
+}
+
+// Maintenance Management
+document.getElementById("maintenanceForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    maintenance.push({
+        flat: document.getElementById("maintenanceFlat").value,
+        amount: document.getElementById("maintenanceAmount").value
+    });
+
+    displayMaintenance();
+    this.reset();
+});
+
+function displayMaintenance() {
+    document.getElementById("maintenanceList").innerHTML =
+        maintenance.map(m => `
+        <div class="record">
+            <h3>Flat: ${escapeHTML(m.flat)}</h3>
+            <p>Maintenance Amount: ₹${escapeHTML(m.amount)}</p>
+        </div>`).join("");
+}
+
+// Safe display of user-entered text
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>
